@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+PyMuPDF
+sentence-transformers
+faiss-cpu
+rank_bm25
+pydantic
+pydantic-settings
+google-generativeai
+numpy
+scikit-learn
+python-dotenv
+python-multipart
+rouge-score
+tenacity

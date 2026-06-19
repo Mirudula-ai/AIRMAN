@@ -1,0 +1,54 @@
+# ==========================================
+# AIRMAN RAG - Docker Compose Configuration
+# ==========================================
+
+version: '3.8'
+
+services:
+  airman-rag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: airman-rag-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - OPENAI_TEMPERATURE=${OPENAI_TEMPERATURE:-0.1}
+      - OPENAI_MAX_TOKENS=${OPENAI_MAX_TOKENS:-1024}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      - EMBEDDING_DEVICE=${EMBEDDING_DEVICE:-cpu}
+      - RERANKER_MODEL=${RERANKER_MODEL:-cross-encoder/ms-marco-MiniLM-L-6-v2}
+      - VECTOR_STORE_PATH=${VECTOR_STORE_PATH:-./vectorstore}
+      - FAISS_INDEX_NAME=${FAISS_INDEX_NAME:-aviation_index}
+      - DOCUMENTS_PATH=${DOCUMENTS_PATH:-./data}
+      - CHUNK_SIZE=${CHUNK_SIZE:-500}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-100}
+      - TOP_K_RETRIEVE=${TOP_K_RETRIEVE:-10}
+      - TOP_K_RERANK=${TOP_K_RERANK:-5}
+      - TOP_K_DEBUG=${TOP_K_DEBUG:-3}
+      - ENABLE_HYBRID=${ENABLE_HYBRID:-true}
+      - BM25_WEIGHT=${BM25_WEIGHT:-0.3}
+      - VECTOR_WEIGHT=${VECTOR_WEIGHT:-0.7}
+      - API_HOST=${API_HOST:-0.0.0.0}
+      - API_PORT=${API_PORT:-8000}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./data:/app/data
+      - ./vectorstore:/app/vectorstore
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    networks:
+      - airman-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  airman-network:
+    driver: bridge

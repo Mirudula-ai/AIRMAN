@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\Mirudula\Downloads\Kimi_Agent_Aviation Document RAG System\airman-rag\capture_error.py", line 3, in <module>
+    import app.main
+  File "C:\Users\Mirudula\Downloads\Kimi_Agent_Aviation Document RAG System\airman-rag\app\main.py", line 4, in <module>
+    from app.models import AskRequest, AskResponse, HealthResponse, Citation
+ImportError: cannot import name 'AskRequest' from 'app.models' (C:\Users\Mirudula\Downloads\Kimi_Agent_Aviation Document RAG System\airman-rag\app\models\__init__.py)
